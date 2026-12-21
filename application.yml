@@ -1,0 +1,2 @@
+# Shared defaults for all MindCare services (filled in later).
+# Secrets must come from environment variables, not this repository.
