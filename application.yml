@@ -1,2 +1,49 @@
-# Shared defaults for all MindCare services (filled in later).
+# Shared defaults for all MindCare services.
 # Secrets must come from environment variables, not this repository.
+
+mindcare:
+  environment: shared
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL:http://localhost:8761/eureka/}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+mindcare:
+  environment: dev
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL:http://localhost:8761/eureka/}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+mindcare:
+  environment: docker
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL:http://discovery-server:8761/eureka/}
