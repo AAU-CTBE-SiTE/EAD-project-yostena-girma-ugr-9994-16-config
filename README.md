@@ -27,7 +27,7 @@ Profile-specific values live in the same YAML file using Spring multi-document s
 | `application.yml` | Shared defaults for all Config Clients |
 | `discovery-server.yml` | Eureka discovery server |
 | `api-gateway.yml` | API Gateway routes, CORS, and Eureka client settings |
-| `user-service.yml` | User Service (placeholders until business implementation) |
+| `user-service.yml` | User Service datasource, JPA, JWT placeholders, and seed-admin settings |
 | `clinic-service.yml` | Clinic Service (placeholders until business implementation) |
 | `appointment-service.yml` | Appointment Service (placeholders until business implementation) |
 | `ai-service.yml` | AI Service (placeholders until the AI phase) |

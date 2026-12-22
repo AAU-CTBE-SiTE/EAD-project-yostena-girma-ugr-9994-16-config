@@ -1,16 +1,50 @@
-# User Service – infrastructure placeholders until Day 3+.
+# User Service – accounts, authentication foundations, and own MySQL database.
+# Secrets (DB password, JWT secret, seed admin password) come from environment variables.
+
 server:
   port: ${USER_SERVICE_PORT:8081}
 
 spring:
   application:
     name: user-service
+  datasource:
+    url: jdbc:mysql://${USER_DB_HOST:localhost}:${USER_DB_PORT:3307}/${USER_DB_NAME:mindcare_user}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${USER_DB_USER:mindcare}
+    password: ${USER_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+mindcare:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  seed:
+    admin-email: ${ADMIN_EMAIL:admin@mindcare.local}
+    admin-password: ${ADMIN_PASSWORD:}
+    admin-first-name: ${ADMIN_FIRST_NAME:System}
+    admin-last-name: ${ADMIN_LAST_NAME:Administrator}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
 
 ---
 spring:
   config:
     activate:
       on-profile: dev
+  datasource:
+    url: jdbc:mysql://${USER_DB_HOST:localhost}:${USER_DB_PORT:3307}/${USER_DB_NAME:mindcare_user}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+
 server:
   port: ${USER_SERVICE_PORT:8081}
 
@@ -19,5 +53,10 @@ spring:
   config:
     activate:
       on-profile: docker
+  datasource:
+    url: jdbc:mysql://${USER_DB_HOST:user-db}:${USER_DB_PORT:3306}/${USER_DB_NAME:mindcare_user}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${USER_DB_USER:mindcare}
+    password: ${USER_DB_PASSWORD}
+
 server:
   port: ${USER_SERVICE_PORT:8081}
