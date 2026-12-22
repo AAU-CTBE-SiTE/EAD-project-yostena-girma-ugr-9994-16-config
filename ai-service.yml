@@ -1,1 +1,23 @@
-# AI Service configuration placeholder (dev/docker profiles added later).
+# AI Service – infrastructure placeholders until the AI phase.
+server:
+  port: ${AI_SERVICE_PORT:8084}
+
+spring:
+  application:
+    name: ai-service
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+server:
+  port: ${AI_SERVICE_PORT:8084}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+server:
+  port: ${AI_SERVICE_PORT:8084}

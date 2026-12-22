@@ -1,1 +1,23 @@
-# User Service configuration placeholder (dev/docker profiles added later).
+# User Service – infrastructure placeholders until Day 3+.
+server:
+  port: ${USER_SERVICE_PORT:8081}
+
+spring:
+  application:
+    name: user-service
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+server:
+  port: ${USER_SERVICE_PORT:8081}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+server:
+  port: ${USER_SERVICE_PORT:8081}

@@ -13,32 +13,37 @@ Per the MindCare technical plan, Config Server reads per-service configuration f
 
 ## Profiles
 
-Services support at least:
+Services support:
 
 - `dev` – local development
 - `docker` – Docker Compose / containerized environment
 
-Profile-specific files will follow the naming pattern:
+Profile-specific values live in the same YAML file using Spring multi-document separators (`---`) and `spring.config.activate.on-profile`.
 
-```text
-{application}.yml
-{application}-dev.yml
-{application}-docker.yml
-```
-
-## Planned configuration files
+## Configuration files
 
 | File | Service |
 |---|---|
-| `application.yml` | Shared defaults for all services |
-| `user-service.yml` | User Service |
-| `clinic-service.yml` | Clinic Service |
-| `appointment-service.yml` | Appointment Service |
-| `ai-service.yml` | AI Service |
-| `api-gateway.yml` | API Gateway |
+| `application.yml` | Shared defaults for all Config Clients |
 | `discovery-server.yml` | Eureka discovery server |
+| `api-gateway.yml` | API Gateway routes, CORS, and Eureka client settings |
+| `user-service.yml` | User Service (placeholders until business implementation) |
+| `clinic-service.yml` | Clinic Service (placeholders until business implementation) |
+| `appointment-service.yml` | Appointment Service (placeholders until business implementation) |
+| `ai-service.yml` | AI Service (placeholders until the AI phase) |
+| `config-server.yml` | Present for completeness; Config Server uses local `application.yml` |
 
-Placeholder YAML files in this repository are empty stubs for Day 1. Real properties will be added when infrastructure services are implemented.
+## How to verify
+
+After Config Server is running:
+
+```text
+http://localhost:8888/api-gateway/dev
+http://localhost:8888/discovery-server/dev
+http://localhost:8888/application/dev
+```
+
+Change a non-secret value in this repository, push, then refresh Config Clients to demonstrate centralized configuration.
 
 ## Important
 

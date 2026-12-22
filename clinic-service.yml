@@ -1,1 +1,23 @@
-# Clinic Service configuration placeholder (dev/docker profiles added later).
+# Clinic Service – infrastructure placeholders until Day 3+.
+server:
+  port: ${CLINIC_SERVICE_PORT:8082}
+
+spring:
+  application:
+    name: clinic-service
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+server:
+  port: ${CLINIC_SERVICE_PORT:8082}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+server:
+  port: ${CLINIC_SERVICE_PORT:8082}
