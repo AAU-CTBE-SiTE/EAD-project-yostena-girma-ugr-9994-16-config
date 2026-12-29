@@ -29,7 +29,7 @@ Profile-specific values live in the same YAML file using Spring multi-document s
 | `api-gateway.yml` | API Gateway routes, CORS, and Eureka client settings |
 | `user-service.yml` | User Service datasource, JPA, JWT placeholders, and seed-admin settings |
 | `clinic-service.yml` | Clinic Service datasource, JPA, JWT placeholders, and User Service client settings |
-| `appointment-service.yml` | Appointment Service (placeholders until business implementation) |
+| `appointment-service.yml` | Appointment Service datasource, JPA, JWT placeholders, Clinic/User clients, and payment upload settings |
 | `ai-service.yml` | AI Service (placeholders until the AI phase) |
 | `config-server.yml` | Present for completeness; Config Server uses local `application.yml` |
 
