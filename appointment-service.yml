@@ -1,16 +1,61 @@
-# Appointment Service – infrastructure placeholders until Day 3+.
+# Appointment Service – booking, payment verification, and own MySQL database.
+# Secrets (DB password, JWT secret) come from environment variables.
+
 server:
   port: ${APPOINTMENT_SERVICE_PORT:8083}
 
 spring:
   application:
     name: appointment-service
+  datasource:
+    url: jdbc:mysql://${APPOINTMENT_DB_HOST:localhost}:${APPOINTMENT_DB_PORT:3309}/${APPOINTMENT_DB_NAME:mindcare_appointment}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Africa/Addis_Ababa
+    username: ${APPOINTMENT_DB_USER:mindcare}
+    password: ${APPOINTMENT_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Africa/Addis_Ababa
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+mindcare:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  user-service:
+    base-url: ${USER_SERVICE_BASE_URL:http://user-service}
+    connect-timeout-ms: 2000
+    read-timeout-ms: 3000
+  clinic-service:
+    base-url: ${CLINIC_SERVICE_BASE_URL:http://clinic-service}
+    connect-timeout-ms: 2000
+    read-timeout-ms: 3000
+  appointment:
+    duration-minutes: 60
+  payment:
+    upload-dir: ${PAYMENT_UPLOAD_DIR:./data/payment-proofs}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
 
 ---
 spring:
   config:
     activate:
       on-profile: dev
+  datasource:
+    url: jdbc:mysql://${APPOINTMENT_DB_HOST:localhost}:${APPOINTMENT_DB_PORT:3309}/${APPOINTMENT_DB_NAME:mindcare_appointment}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Africa/Addis_Ababa
+
 server:
   port: ${APPOINTMENT_SERVICE_PORT:8083}
 
@@ -19,5 +64,18 @@ spring:
   config:
     activate:
       on-profile: docker
+  datasource:
+    url: jdbc:mysql://${APPOINTMENT_DB_HOST:appointment-db}:${APPOINTMENT_DB_PORT:3306}/${APPOINTMENT_DB_NAME:mindcare_appointment}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Africa/Addis_Ababa
+    username: ${APPOINTMENT_DB_USER:mindcare}
+    password: ${APPOINTMENT_DB_PASSWORD}
+
 server:
   port: ${APPOINTMENT_SERVICE_PORT:8083}
+
+mindcare:
+  user-service:
+    base-url: ${USER_SERVICE_BASE_URL:http://user-service}
+  clinic-service:
+    base-url: ${CLINIC_SERVICE_BASE_URL:http://clinic-service}
+  payment:
+    upload-dir: ${PAYMENT_UPLOAD_DIR:/data/payment-proofs}
